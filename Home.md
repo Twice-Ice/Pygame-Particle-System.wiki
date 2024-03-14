@@ -26,11 +26,11 @@ The emitter has default settings set up for all settings, so a basic falling par
 
 # Advanced Settings:
 ***
-updateAttributes
-initAttributes
+**updateAttributes**<br>
+**initAttributes**<br>
 
 # Other Settings:
 ***
-maxVelo
-maxVeloAdjust
-cull
+**maxVelo**<br>
+**maxVeloAdjust**<br>
+**cull**<br>
