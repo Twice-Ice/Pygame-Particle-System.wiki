@@ -13,7 +13,9 @@ The emitter has default settings set up for all settings, so a basic falling par
 # Basic Settings:
 ***
 ### pos
+- pos is the position in which you want the particle emulator to emit from.
 ### maxParticles
+- nil
 ppf
 particleLifetime
 color
