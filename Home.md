@@ -12,8 +12,8 @@ The emitter has default settings set up for all settings, so a basic falling par
 
 # Basic Settings:
 ***
-pos
-maxParticles
+###pos
+###maxParticles
 ppf
 particleLifetime
 color
