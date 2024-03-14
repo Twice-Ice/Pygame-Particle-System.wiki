@@ -9,8 +9,7 @@ To create a particle emitter you need to:
 
 The emitter has default settings set up for all settings, so a basic falling particle system will display in the top left corner if you did this properly.<br><br>
 
-# Basic Settings:
-***
+## Basic Settings:
 **pos**<br>
 -- pos is the position in which you want the particle emulator to emit from.<br><br>
 **maxParticles**<br>
@@ -24,13 +23,11 @@ The emitter has default settings set up for all settings, so a basic falling par
 **size**<br>
 -- size is the size of all particles. As all particles are circles, size is the radius.<br>
 
-# Advanced Settings:
-***
+## Advanced Settings:
 **updateAttributes**<br>
 **initAttributes**<br>
 
-# Other Settings:
-***
+## Other Settings:
 **maxVelo**<br>
 **maxVeloAdjust**<br>
 **cull**<br>
