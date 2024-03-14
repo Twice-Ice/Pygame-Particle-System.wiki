@@ -13,17 +13,17 @@ The emitter has default settings set up for all settings, so a basic falling par
 # Basic Settings:
 ***
 **pos**<br>
--- pos is the position in which you want the particle emulator to emit from.<br>
+-- pos is the position in which you want the particle emulator to emit from.<br><br>
 **maxParticles**<br>
--- maxParticles is the maximum amount of particles that can be displayed on the screen at one time.<br>
+-- maxParticles is the maximum amount of particles that can be displayed on the screen at one time.<br><br>
 **ppf**<br>
--- ppf is the particles spawned each frame.<br>
+-- ppf is the particles spawned each frame.<br><br>
 **particleLifetime**<br>
--- particleLifetime is the amount of frames a particle will have until it is removed.<br>
+-- particleLifetime is the amount of frames a particle will have until it is removed.<br><br>
 **color**<br>
 -- color is the color of all particles.<br>
 **size**<br>
--- size is the size of all particles. As all particles are circles, size is the radius.<br>
+-- size is the size of all particles. As all particles are circles, size is the radius.<br><br>
 
 # Advanced Settings:
 ***
