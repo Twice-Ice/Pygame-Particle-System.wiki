@@ -9,4 +9,23 @@ To create a particle emitter you need to:
 
 The emitter has default settings set up for all settings, so a basic falling particle system will display in the top left corner if you did this properly.
 
+
 # Basic Settings:
+***
+pos
+maxParticles
+ppf
+particleLifetime
+color
+size
+
+# Advanced Settings:
+***
+updateAttributes
+initAttributes
+
+# Other Settings:
+***
+maxVelo
+maxVeloAdjust
+cull
