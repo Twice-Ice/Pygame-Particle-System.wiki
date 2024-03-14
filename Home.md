@@ -54,8 +54,24 @@ size is the size of all particles. As all particles are circles, size is the rad
 
 
 ## Advanced Settings:
-**updateAttributes**<br>
-**initAttributes**<br>
+### updateAttributes<br>
+updateAttributes is the particle attributes that are applied to each particle, each time the particle emitter's update function is called.<br>
+*Syntax:*<br>
+`updateAttributes = [["attribute_1", settings], ["attribute_2", settings], etc.]`<br>
+-- (All settings will be optional as default settings are available for **all** possible attributes.)<br>
+*Default:*<br>
+`updateAttributes = [["randXVelo"], ["gravity"], ["colorOverLife"]]`<br>
+-- (Please see *LINK* Attributes for all possible attributes that can be applied here.)<br><br>
+
+### initAttributes<br>
+initAttributes is the particle attributes that are applied when the particles from your particle emitter are first initialized.<br>
+-- (initAttributes has the exact same syntax as updateAttributes)
+*Syntax:*<br>
+`initAttributes = [["attribute_1", settings], ["attribute_2", settings], etc.]`<br>
+-- (Just like for updateAttributes, all settings will be optional as default settings are available for **all** possible attributes.)<br>
+*Default:*<br>
+`initAttributes = []` (There isn't any initAttributes by default.)<br>
+-- (Again, please see *LINK* Attributes for all possible attributes that can be applied here.)<br><br>
 
 
 ## Other Settings:
