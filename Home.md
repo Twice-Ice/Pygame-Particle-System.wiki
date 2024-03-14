@@ -22,7 +22,7 @@ The emitter has default settings set up for all settings, so a basic falling par
 **color**<br>
 -- color is the color of all particles.<br><br>
 **size**<br>
--- size is the size of all particles. As all particles are circles, size is the radius.<br><br>
+-- size is the size of all particles. As all particles are circles, size is the radius.<br>
 
 # Advanced Settings:
 ***
