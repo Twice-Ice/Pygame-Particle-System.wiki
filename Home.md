@@ -9,14 +9,22 @@ To create a particle emitter you need to:
 The emitter has default settings set up for all settings, so a basic falling particle system will display in the top left corner if you did this properly.<br><br>
 
 ## Basic Settings:
+
 **pos**<br>
 -- pos is the position in which you want the particle emulator to emit from.<br>
-Syntax:<br>
+
+Syntax : *Vector2* <br>
 `pos = Vector2(x, y)`<br>
+
 default : <br>
 `pos = Vector2(0, 0)`<br><br>
+
+
 **maxParticles**<br>
 -- maxParticles is the maximum amount of particles that can be displayed on the screen at one time.<br><br>
+
+Syntax : *int* <br>
+`maxParticles = 100`
 **ppf**<br>
 -- ppf is the particles spawned each frame.<br><br>
 **particleLifetime**<br>
