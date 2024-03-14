@@ -11,7 +11,7 @@ The emitter has default settings set up for all settings, so a basic falling par
 ## Basic Settings:
 
 ### pos<br>
--- pos is the position in which you want the particle emulator to emit from.<br>
+pos is the position in which you want the particle emulator to emit from.<br><br>
 *Syntax:* <br>
 `pos = Vector2(x, y)`<br>
 *Default:* <br>
@@ -19,7 +19,7 @@ The emitter has default settings set up for all settings, so a basic falling par
 
 
 ### maxParticles<br>
--- maxParticles is the maximum amount of particles that can be displayed on the screen at one time.<br>
+maxParticles is the maximum amount of particles that can be displayed on the screen at one time.<br><br>
 *Syntax:* <br>
 `maxParticles = int`<br>
 *Default:* <br>
