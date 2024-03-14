@@ -17,23 +17,40 @@ pos is the position in which you want the particle emulator to emit from.<br>
 *Default:*
 `pos = Vector2(0, 0)`<br><br>
 
-
 ### maxParticles<br>
 maxParticles is the maximum amount of particles that can be displayed on the screen at one time.<br>
-*Syntax:* <br>
+*Syntax:*
 `maxParticles = int`<br>
-*Default:* <br>
+*Default:*
 `maxParticles = 100`<br><br>
 
+### ppf<br>
+ppf is the particles spawned each frame.<br>
+*Syntax:*
+`ppf = int`<br>
+*Default:*
+`ppf = 1`<br><br>
 
-**ppf**<br>
--- ppf is the particles spawned each frame.<br><br>
-**particleLifetime**<br>
--- particleLifetime is the amount of frames a particle will have until it is removed.<br><br>
-**color**<br>
--- color is the color of all particles.<br><br>
-**size**<br>
--- size is the size of all particles. As all particles are circles, size is the radius.<br>
+### particleLifetime<br>
+particleLifetime is the amount of frames a particle will have until it is removed.<br>
+*Syntax:*
+`particleLifetime = int`<br>
+*Default:*
+`particleLifetime = 100`<br><br>
+
+### color<br>
+color is the color of all particles.<br>
+*Syntax:*
+`color = (r, g, b)`<br>
+*Default:*
+`color = (255, 255, 255)`<br><br>
+
+### size<br>
+size is the size of all particles. As all particles are circles, size is the radius.<br>
+*Syntax:*
+`size = float`<br>
+*Default:*
+`size = 10`<br><br>
 
 ## Advanced Settings:
 **updateAttributes**<br>
