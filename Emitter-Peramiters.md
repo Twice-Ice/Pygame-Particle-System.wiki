@@ -1,4 +1,4 @@
-## Basic Settings:
+# Basic Settings:
 
 ### pos<br>
 pos is the position in which you want the particle emulator to emit from.<br>
@@ -43,7 +43,8 @@ size is the size of all particles. As all particles are circles, size is the rad
 `size = 10`<br><br>
 
 
-## Advanced Settings:
+# Advanced Settings:
+
 ### updateAttributes<br>
 updateAttributes is the particle attributes that are applied to each particle, each time the particle emitter's update function is called.<br>
 *Syntax:*<br>
@@ -63,7 +64,7 @@ initAttributes is the particle attributes that are applied when the particles fr
 -- (Again, please see *LINK* Attributes for all possible attributes that can be applied here.)<br><br>
 
 
-## Other Settings:
+# Other Settings:
 ### maxVelo<br>
 maxVelo is the maximum amount of velocity that a particle can have at any point in time.<br>
 *Syntax:*
