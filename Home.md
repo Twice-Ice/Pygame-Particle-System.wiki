@@ -21,7 +21,7 @@ The emitter has default settings set up for all settings, so a basic falling par
 **particleLifetime**<br>
 -- particleLifetime is the amount of frames a particle will have until it is removed.<br><br>
 **color**<br>
--- color is the color of all particles.<br>
+-- color is the color of all particles.<br><br>
 **size**<br>
 -- size is the size of all particles. As all particles are circles, size is the radius.<br><br>
 
