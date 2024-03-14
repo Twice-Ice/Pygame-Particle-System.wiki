@@ -28,5 +28,8 @@ The emitter has default settings set up for all settings, so a basic falling par
 
 ## Other Settings:
 **maxVelo**<br>
+-- maxVelo is the maximum amount of velocity that a particle can have at any point in time.<br><br>
 **maxVeloAdjust**<br>
+-- maxVeloAdjust is a counteractive measure to avoid clumping when particles reach maxVelo.<br><br>
 **cull**<br>
+-- cull is screenCulling.<br>
