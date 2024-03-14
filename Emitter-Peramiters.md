@@ -1,6 +1,8 @@
+# **ALL SETTINGS ARE OPTIONAL AND CONFIGURABLE**
+
 # Basic Settings:
 
-### pos<br>
+## `pos`<br>
 pos is the position in which you want the particle emulator to emit from.<br>
 *Syntax:*
 `pos = Vector2(x, y)`<br>
