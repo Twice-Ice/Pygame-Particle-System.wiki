@@ -13,7 +13,7 @@ The emitter has default settings set up for all settings, so a basic falling par
 # Basic Settings:
 ***
 **pos**<br>
--- pos is the position in which you want the particle emulator to emit from.
+-- pos is the position in which you want the particle emulator to emit from.<br>
 **maxParticles**<br>
 -- maxParticles is the maximum amount of particles that can be displayed on the screen at one time.
 **ppf**<br>
