@@ -102,8 +102,7 @@ If sizeRange is set to a list like in *Defaults*, then throughout the life of th
 *Settings:* `[maxVelo, veloType, sizeRange]` or `[maxVelo, veloType, [size1, size2, etc.]]`<br>
 *Defaults:* `[10, "avg", [1, 15]]`<br><br>
 MaxVelo is the maximum velo at which the final size is reached. <br>
-Velo type is how the size calculated. Options are `"dom"` or `"avg"`. <br>
-<sub>(avg is the average velocity between x and y velos. dom is the dominant velocity between x and y velos.)</sub> <br>
+Velo type is how the size calculated. Options are `"dom"` or `"avg"`. <sub>(avg is the average velocity between x and y velos. dom is the dominant velocity between x and y velos.)</sub> <br>
 SizeRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init size and the inputed size.<br>
 If sizeRange is set to a list, then based on the velocity of the particle, it will linearly scale between all of these possible sizes.<br><br>
 
