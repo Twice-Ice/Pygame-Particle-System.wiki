@@ -67,14 +67,14 @@ DragRange should be a list containing all values of drag that should be applied 
 If any of these attributes are used, the left-most attribute will take priority and overwrite all other size related attributes.<br>
 (The one exception to this rule is `randAdjustSize` as that doesn't set the size to a value and only adds or subtracts from it.)<br><br>
 
-## `randSize`
+### `randSize`
 -- Sets the size of the particle to a random size.<br>
 *Settings:* `sizeRange`, `[minSize, maxSize]`<br>
 *Defaults:* `10`<br><br>
 If sizeRange is just an int/float, then the minSize will be set to 1 and maxSize will be set to sizeRange.<br><br>
 
 
-## `randAdjustSize`
+### `randAdjustSize`
 -- Randomly adjusts the size of the particle each frame.<br>
 *Settings:* `[pow, minMaxSize]` or `[[minPow, maxPow], [minSize, maxSize]]` (pow and minMaxSize don't have can either be lists or floats/ints. They don't both have to be the same type.)<br>
 *Defaults:* `[2, [3, 10]]`<br><br>
@@ -83,21 +83,21 @@ minMaxSize is the manimum and maximum sizes that the particle's size can be set 
 (keep in mind that if randAdjustSize is called after another size function with higher ranges than the inputed minMaxSize, then the sizes will be capped and may not behave as intended.)<br><br>
 
 
-## `sizeOverLife`
+### `sizeOverLife`
 -- Linearly scales the particle's size between the ranges of possible sizes based on the age of the particle.<br>
 *Settings:* `sizeRange`, `[size1, size2, etc.]`<br>
 *Defaults:* `[1, 10, 5, 10, 1]`<br><br>
 SizeRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init size and the inputed size.<br>
 If sizeRange is set to a list like in *Defaults*, then throughout the life of the particle, it will linearly scale between all of these possible sizes.<br><br>
 
-## `sizeOverDistance`
+### `sizeOverDistance`
 -- Linearly scales the particle's size between the ranges of possible sizes based on the distance to the particle's emitter.<br>
 *Settings:* `sizeRange`, `[size1, size2, etc.]`<br>
 *Defaults:* `[100, [1, 10, 5, 10, 1]]`<br><br>
 SizeRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init size and the inputed size.<br>
 If sizeRange is set to a list like in *Defaults*, then throughout the life of the particle, it will linearly scale between all of these possible sizes.<br><br>
 
-## `sizeOverVelo`
+### `sizeOverVelo`
 -- Linearly scales the particle's size between the ranges of possible sizes based on the velocity of the particle.<br>
 *Settings:* `[maxVelo, veloType, sizeRange]` or `[maxVelo, veloType, [size1, size2, etc.]]`<br>
 *Defaults:* `[10, "avg", [1, 15]]`<br><br>
@@ -111,5 +111,67 @@ If sizeRange is set to a list, then based on the velocity of the particle, it wi
 If any of these attributes are used, the left-most attribute will take priority and overwrite all other color related attributes.<br>
 (The one exception to this rule is `randAdjustColor` as that doesn't set the color to a certain color and only adds or subtracts from it's r/g/b values.)<br><br>
 
+### `randColor`
+-- Sets the color of the particle to a random color between .<br>
+*Settings:* ``<br>
+*Defaults:* `[(255, 255, 255)]`<br><br>
+
+### `randAdjustColor`
+-- Randomly adjusts the color of the particle each frame.<br>
+*Settings:* `[pow, minMaxColor]` or `[[minPow, maxPow], [minColor, maxColor]]`<br>
+*Defaults:* `[10, [(0, 0, 0), (255, 255, 255)]]`<br><br>
+Pow is the power range for the color adjustments. Pow can be set with a range as well, with the structure [minPow, maxPow].<br>
+minMaxColor is the manimum and maximum color values that the particle's color can be set to from within this function.<br>
+(keep in mind that if randAdjustColor is called after another size function with higher ranges than the inputed minMaxColor, then the color values will be capped and may not behave as intended.)<br><br>
+
+
+### `colorOverLife`
+-- Linearly changes the particle's color values between the ranges of possible color values based on the age of the particle.<br>
+*Settings:* `colorRange` or `[color1, color2, etc.]`<br>
+*Defaults:* `[(255, 255, 255), (0, 0, 0)]`<br><br>
+ColorRange is the color values that you want to scale between. If set to and int/float, then the range will be between the init color values and the inputed color values.<br>
+If colorRange is set to a list like in *Defaults*, then throughout the life of the particle, it will linearly scale between all of these possible color values.<br><br>
+
+### `colorOverDistance`
+-- Linearly scales the particle's color values between the ranges of possible color values based on the distance to the particle's emitter.<br>
+*Settings:* `[maxDist, colorRange]` or `[maxDist, [color1, color2, etc.]]`<br>
+*Defaults:* `[100, [(0, 0, 0), (255, 255, 255)]]`<br><br>
+ColorRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init color values and the inputed color values.<br>
+If colorRange is set to a list like in *Defaults*, then throughout the life of the particle, it will linearly scale between all of these possible color values.<br><br>
+
+### `colorOverVelo`
+-- Linearly scales the particle's color values between the ranges of possible color values based on the velocity of the particle.<br>
+*Settings:* `[maxVelo, veloType, colorRange]` or `[maxVelo, veloType, [color1, color2, etc.]]`<br>
+*Defaults:* `[100, "avg", [(0, 0, 0), (255, 255, 255)]]`<br><br>
+MaxVelo is the maximum velo at which the final color values are reached. <br>
+Velo type is how the color values are calculated. Options are `"dom"` or `"avg"`. <sub>(avg is the average velocity between x and y velos. dom is the dominant velocity between x and y velos.)</sub> <br>
+ColorRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init color values and the inputed color values.<br>
+If colorRange is set to a list, then based on the velocity of the particle, it will linearly scale between all of these possible sizes.<br><br>
 
 ## Misc
+
+### `deleteOnColor`
+-- Deletes the particle based on it's color.<br>
+*Settings:* `color` or `[color, minDistance]`<br>
+*Defaults:* `(0, 0, 0)`<br><br>
+Color is the color at which you want to delete the particle.<br>
+If color is the only setting that is set, minDistance is set to 5.<br>
+MinDistance is the minimum distance you want the colors to be from your deletion color before the particle is delted.<br>
+Due to other color functions not exactly scalling down to the decimal, your color might not always end at the desired color.<br>
+That's why you need to calculate how far appart the colors are from each other with minDistance.<br><br>
+
+### `deleteOnVelo`
+-- Deletes the particle based on it's velocity.<br>
+*Settings:* `velo`, `[velo, minDistance]`<br>
+*Defaults:* `0`<br><br>
+Velo is the velocity at which you want to delete the particle.<br>
+If velo is the only setting that is set, minDistance is set to 2.<br>
+MinDistance is the minimum distance you want the velocity to be from your deletion velocity before the particle is delted.<br>
+Due to other velocity functions not exactly scalling down to the decimal, your velocity might not always end at the desired velocity.<br>
+That's why you need to calculate how far appart the velocities are from each other with minDistance.<br><br>
+
+<!-- 
+### `spreadOverVelo`
+--
+*Settings:* ``<br>
+*Defaults:* ``<br><br> -->
