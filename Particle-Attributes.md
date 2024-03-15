@@ -11,34 +11,34 @@ All Attributes will be represented with their name, and their settings.<br>
 ### `randYVelo`
 -- Applies a random y velocity to the particle.<br><br>
 *Settings:* `pow` or `[minPow, maxPow]` <br>
-*Defaults:* `5` <br>
+*Defaults:* `5` <br><br>
 As an int/float, the range of random y velocities that can be applied will be from -pow to pow.<br><br>
 
 
 ### `randXVelo`
 -- Applies a random x velocity to the particle.<br><br>
 *Settings:* `pow` or `[minPow, maxPow]` <br>
-*Defaults:* `5`<br>
+*Defaults:* `5`<br><br>
 As an int/float, the range of random x velocities that can be applied will be from -pow to pow.<br><br>
 
 
 ### `randVelo`
 -- Applies a random x and y velocity to the particle. <sub>(This is achieved by calling randXVelo and randYVelo in one function)</sub><br><br>
 *Settings:* `pow` or `[randXVelo_Settings, randYVelo_Settings]`<br>
-*Defaults:* `5`<br>
+*Defaults:* `5`<br><br>
 As an int/float, the range of all values is set to -pow, pow. This is true for both randXVelo_Settings and randYVelo_Settings.<br>
 RandXVelo_Settings and randYVelo_Settings can be treated in the same way as which you would treat them if you were just using `randXVelo` or `randYVelo`.<br><br>
 
 ### `gravity`
 -- Applies gravity each frame this is called.<br><br>
 *Settings:* `pow`<br>
-*Defaults:* `.25`<br>
+*Defaults:* `.25`<br><br>
 To set a terminal velocity, set the emitter's maxVelo to whatever your terminal velocity is.<br><br>
 
 ### `randAngle`
 -- Sets a random angle for later use.<br><br>
 *Settings:* `angles` or `[minAngle, maxAngle]`<br>
-*Defaults:* `[0, 360]<br>
+*Defaults:* `[0, 360]`<br><br>
 In this function, no velocity is applied, and this only sets a random angle that can be used in other functions.<br>
 As an int/float, angles will be the single angle in which the particle's angle will be set to.<br>
 As a list, the particle's angle will be set to random angles (floats) from that range (inclusive).<br><br>
@@ -51,7 +51,7 @@ As a list, the particle's angle will be set to random angles (floats) from that 
 ### `drag`
 -- Applies drag to the particle's velocity.<br><br>
 *Settings:* `pow` or `[pow, minVelo]`<br>
-*Defaults:* `[15, .2]`<br>
+*Defaults:* `[15, .2]`<br><br>
 Pow is the amount of velocity to remove each frame this is called.<br>
 MinVelo is the minimum speed before the particle's velocity will be automatically set to 0.<br>
 If minVelo isn't defined, it will be set to pow*1.25.<br><br>
@@ -59,7 +59,7 @@ If minVelo isn't defined, it will be set to pow*1.25.<br><br>
 ### `dragOverLife`
 -- Applies different drag values over the span of the particle's life.<br><br>
 *Settings:* `dragRange`<br>
-*Defaults:* `[.15, .2, .5, 1, 5]`<br
+*Defaults:* `[.15, .2, .5, 1, 5]`<br><br>
 DragRange should be a list containing all values of drag that should be applied throughout the life of the particle.<br><br>
 
 
@@ -70,14 +70,14 @@ If any of these attributes are used, the left-most attribute will take priority 
 ## `randSize`
 -- Sets the size of the particle to a random size.<br>
 *Settings:* `sizeRange`, `[minSize, maxSize]`<br>
-*Defaults:* `10`<br>
+*Defaults:* `10`<br><br>
 If sizeRange is just an int/float, then the minSize will be set to 1 and maxSize will be set to sizeRange.<br><br>
 
 
 ## `randAdjustSize`
 -- Randomly adjusts the size of the particle each frame.<br>
 *Settings:* `[pow, minMaxSize]` or `[[minPow, maxPow], [minSize, maxSize]]` (pow and minMaxSize don't have can either be lists or floats/ints. They don't both have to be the same type.)<br>
-*Defaults:* `[2, [3, 10]]`<br>
+*Defaults:* `[2, [3, 10]]`<br><br>
 Pow is the power range for the size adjustments. Pow can be set with a range as well, with the structure [minPow, maxPow].<br>
 minMaxSize is the manimum and maximum sizes that the particle's size can be set to from within this function.<br>
 (keep in mind that if randAdjustSize is called after another size function with higher ranges than the inputed minMaxSize, then the sizes will be capped and may not behave as intended.)<br><br>
@@ -86,21 +86,21 @@ minMaxSize is the manimum and maximum sizes that the particle's size can be set 
 ## `sizeOverLife`
 -- Linearly scales the particle's size between the ranges of possible sizes based on the age of the particle.<br>
 *Settings:* `sizeRange`, `[size1, size2, etc.]`<br>
-*Defaults:* `[1, 10, 5, 10, 1]`<br>
+*Defaults:* `[1, 10, 5, 10, 1]`<br><br>
 SizeRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init size and the inputed size.<br>
 If sizeRange is set to a list like in *Defaults*, then throughout the life of the particle, it will linearly scale between all of these possible sizes.<br><br>
 
 ## `sizeOverDistance`
 -- Linearly scales the particle's size between the ranges of possible sizes based on the distance to the particle's emitter.<br>
 *Settings:* `sizeRange`, `[size1, size2, etc.]`<br>
-*Defaults:* `[100, [1, 10, 5, 10, 1]]`<br>
+*Defaults:* `[100, [1, 10, 5, 10, 1]]`<br><br>
 SizeRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init size and the inputed size.<br>
 If sizeRange is set to a list like in *Defaults*, then throughout the life of the particle, it will linearly scale between all of these possible sizes.<br><br>
 
 ## `sizeOverVelo`
 -- Linearly scales the particle's size between the ranges of possible sizes based on the velocity of the particle.<br>
 *Settings:* `[maxVelo, veloType, sizeRange]` or `[maxVelo, veloType, [size1, size2, etc.]]`<br>
-*Defaults:* `[10, "avg", [1, 15]]`<br>
+*Defaults:* `[10, "avg", [1, 15]]`<br><br>
 MaxVelo is the maximum velo at which the final size is reached. <br>
 Velo type is how the size calculated. Options are `"dom"` or `"avg"`. <br>
 <sub>(avg is the average velocity between x and y velos. dom is the dominant velocity between x and y velos.)</sub> <br>
