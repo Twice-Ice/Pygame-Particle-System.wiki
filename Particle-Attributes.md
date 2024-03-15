@@ -179,9 +179,9 @@ MinDistance is the minimum distance you want the particle size to be from your d
 
 ### `deleteOnDistance`
 -- Deletes the particle based on it's distance from the particle emitter.<br>
-*Settings:* `distance`<br>
+*Settings:* `minDistance`<br>
 *Defaults:* `100`<br><br>
-If the particle is farther away than the distance then it is deleted.
+If the particle is farther away than the minDistance then it is deleted.
 
 <!-- 
 ### `spreadOverVelo`
