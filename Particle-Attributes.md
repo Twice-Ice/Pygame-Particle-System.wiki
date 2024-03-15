@@ -38,7 +38,7 @@ RandXVelo_Settings and randYVelo_Settings can be treated in the same way as whic
 *Defaults:* `.25`<br>
 To set a terminal velocity, set the emitter's maxVelo to whatever your terminal velocity is.<br><br>
 
-## `randAngle`
+### `randAngle`
 -- Sets a random angle for later use.<br><br>
 *Settings:* `angles` or `[minAngle, maxAngle]`<br>
 *Defaults:* `[0, 360]<br>
@@ -46,12 +46,12 @@ In this function, no velocity is applied, and this only sets a random angle that
 As an int/float, angles will be the single angle in which the particle's angle will be set to.<br>
 As a list, the particle's angle will be set to random angles (floats) from that range (inclusive).<br><br>
 
-## `moveOnAngle`
+### `moveOnAngle`
 -- Moves based on the particle's angle.<br><br>
 *Settings:* `pow`<br>
 *Defaults:* `5`<br><br>
 
-## `drag`
+### `drag`
 -- applies drag to the particle's velocity.<br><br>
 *Settings:* `pow` or `[pow, minVelo]`<br>
 *Defaults:* `[15, .2]`<br>
@@ -59,7 +59,7 @@ Pow is the amount of velocity to remove each frame this is called.<br>
 MinVelo is the minimum speed before the particle's velocity will be automatically set to 0.<br>
 If minVelo isn't defined, it will be set to pow*1.25.<br><br>
 
-## `dragOverLife`
+### `dragOverLife`
 -- applies different drag values over the span of the particle's life.<br><br>
 *Settings:* `dragRange`<br>
 *Defaults:* `[.15, .2, .5, 1, 5]`
