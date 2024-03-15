@@ -102,7 +102,7 @@ If sizeRange is set to a list like in *Defaults*, then throughout the life of th
 *Settings:* `[maxVelo, sizeRange, veloType]` or `[maxVelo, [size1, size2, etc.], veloType]`<br>
 *Defaults:* `[10, "avg", [1, 15]]`<br><br>
 MaxVelo is the maximum velo at which the final size is reached. <br>
-Velo type defaults to self.veloType which can be set in the emitter init. Please see [veloType](https://github.com/Twice-Ice/Pygame-Particle-System/wiki/Emitter-Peramiters#cull) for more information.
+Velo type defaults to self.veloType which can be set in the emitter init. Please see [veloType](https://github.com/Twice-Ice/Pygame-Particle-System/wiki/Emitter-Peramiters#velotype) for more information.
 SizeRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init size and the inputed size.<br>
 If sizeRange is set to a list, then based on the velocity of the particle, it will linearly scale between all of these possible sizes.<br><br>
 
@@ -141,10 +141,10 @@ If colorRange is set to a list like in *Defaults*, then throughout the life of t
 
 ### `colorOverVelo`
 -- Linearly scales the particle's color values between the ranges of possible color values based on the velocity of the particle.<br>
-*Settings:* `[maxVelo, veloType, colorRange]` or `[maxVelo, veloType, [color1, color2, etc.]]`<br>
+*Settings:* `[maxVelo, colorRange, veloType]` or `[maxVelo, [color1, color2, etc.], veloType]`<br>
 *Defaults:* `[100, "avg", [(0, 0, 0), (255, 255, 255)]]`<br><br>
 MaxVelo is the maximum velo at which the final color values are reached. <br>
-Velo type is how the color values are calculated. Options are `"dom"` or `"avg"`. <sub>(avg is the average velocity between x and y velos. dom is the dominant velocity between x and y velos.)</sub> <br>
+Velo type defaults to self.veloType which can be set in the emitter init. Please see [veloType](https://github.com/Twice-Ice/Pygame-Particle-System/wiki/Emitter-Peramiters#velotype) for more information.
 ColorRange is the sizes that you want to scale between. If set to and int/float, then the range will be between the init color values and the inputed color values.<br>
 If colorRange is set to a list, then based on the velocity of the particle, it will linearly scale between all of these possible sizes.<br><br>
 
