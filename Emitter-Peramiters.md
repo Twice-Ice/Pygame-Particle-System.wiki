@@ -87,3 +87,13 @@ cull is a bool for particle screen culling.<br>
 `cull = bool`<br>
 *Default:*
 `cull = True`<br><br>
+
+## `veloType`<br>
+veloType is the way that the combined velo of x and y is handled in certain functions. <br>
+*Syntax:*
+`veloType = String`<br>
+*Default:*
+`veloType = "avg"`<br>
+VeloType can be "avg" or "dom".<br>
+Avg is where you average out the values of x and y.<br>
+Whereas dom is the dominant value of x and y.<br>
