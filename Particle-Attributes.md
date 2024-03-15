@@ -166,9 +166,22 @@ That's why you need to calculate how far appart the colors are from each other w
 *Defaults:* `0`<br><br>
 Velo is the velocity at which you want to delete the particle.<br>
 If velo is the only setting that is set, minDistance is set to 2.<br>
-MinDistance is the minimum distance you want the velocity to be from your deletion velocity before the particle is delted.<br>
+MinDistance is the minimum distance you want the velocity to be from your deletion velocity before the particle is deleted.<br>
 Due to other velocity functions not exactly scalling down to the decimal, your velocity might not always end at the desired velocity.<br>
 That's why you need to calculate how far appart the velocities are from each other with minDistance.<br><br>
+
+### `deleteOnSize`
+-- Deletes the particle based on it's size.<br>
+*Settings:* `size`, `[size, minDistance]`<br>
+*Defaults:* `0`<br><br>
+If size is the only setting that is set, minDistance is set to 1.<br>
+MinDistance is the minimum distance you want the particle size to be from your deletion size before the particle is deleted.<br>
+
+### `deleteOnDistance`
+-- Deletes the particle based on it's distance from the particle emitter.<br>
+*Settings:* `distance`<br>
+*Defaults:* `100`<br><br>
+If the particle is farther away than the distance then it is deleted.
 
 <!-- 
 ### `spreadOverVelo`
