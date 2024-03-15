@@ -1,7 +1,7 @@
 Pygame-Particle-System is a library to generate particle emitters/systems within pygame. Particle emitters can inherit various attributes in their update function, as well as in their initialization. Currently there is a large variety of options and settings to configure for each system enabled.<br><br>
 
-# Basic Setup:
-## Pre-setup:
+# Basic Setup
+## Pre-setup
    1.  _**(THIS IS VITAL)**_ set up a file called globals.py in your folder with the following code in it.<br>
 ```
 from pygame import Rect
@@ -40,7 +40,7 @@ pygame.quit()
 
 3. Import particle emitter to main or wherever you're planning to use emitters<br><br>
 
-## Particle emitter basic setup:
+## Particle emitter basic setup
 To create a particle emitter you need to:
    1. Initialize the emitter.
    2. Initialize a screen to draw the particles to.
