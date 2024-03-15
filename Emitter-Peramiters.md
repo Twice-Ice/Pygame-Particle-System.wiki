@@ -84,9 +84,10 @@ maxVeloAdjust is a counteractive measure to avoid clumping when particles reach 
 ## `cull`<br>
 cull is a bool for particle screen culling.<br>
 *Syntax:*
-`cull = bool`<br>
+`cull = bool` or `cull = list` <br>
 *Default:*
-`cull = True`<br><br>
+`cull = True`<br>
+Each side of the screen can have cull enabled/disabled. The structure of the list goes as follows: `[top, bottom, left, right]` with each option a bool.<br><br>
 
 ## `veloType`<br>
 veloType is the way that the combined velo of x and y is handled in certain functions. <br>
