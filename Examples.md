@@ -7,7 +7,22 @@ Although not every particle setting was used within these 5 examples, most were 
 
 ## spiderverseCircles
 
-_**Code:**_
+_**Init Code:**_<br>
+`spiderverseCircles = ParticleEmitter(
+	updateAttributes = [
+		["randAdjustColor", [50, [(0, 0, 0), (255, 25, 255)]]],
+		["deleteOnVelo", [0, .25]],
+		["sizeOverVelo", [10, [0, 50]]],
+		["drag"],
+	],
+	initAttributes = [
+		["randColor"],
+		["randYVelo", 200],
+	]
+)`
+
+_**Update Code:**_<br>
+`spidercerseCircles.update(screen, delta, pos = pygame.mouse.get_pos())`
 
 
 # Medium
