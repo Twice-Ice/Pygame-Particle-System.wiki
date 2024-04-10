@@ -113,8 +113,14 @@ If any of these attributes are used, the left-most attribute will take priority 
 
 ### `randColor`
 -- Sets the color of the particle to a random color between .<br>
-*Settings:* ``<br>
+*Settings:* `[colorRange, colorType]` or `[[minColor, maxColor]]` or `[[minColor, maxColor], colorType]`<br>
 *Defaults:* `[(255, 255, 255)]`<br><br>
+ColorRange is the range of colors that you want randColor to choose from between. It can be just one rgb tuple, but it could also be 2 rgb tuples.<br>
+With just one rgb tuple, the range will be from (0, 0, 0) to the inputed (r, g, b) tuple. With 2 rgb tuples, the range will be from (r1, g1, b1) to (r2, g2, b2).<br>
+ColorType = "monotone" or "color"<br>
+ColorType is an optional setting that changes how the color ranges are interpreted.<br>
+If set to monotone, all of the color values will be the well, monotone.<br>
+But if set to color, it will be very similar to (random.randint(0, r), random.randint(0, g), random.randint(0, b)). <br>
 
 ### `randAdjustColor`
 -- Randomly adjusts the color of the particle each frame.<br>
