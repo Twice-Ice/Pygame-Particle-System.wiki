@@ -25,11 +25,28 @@ spiderverseCircles = ParticleEmitter(
 )
 ```
 
-Now, what this code does isn't too complicated and assuming that you've taken a quick glance at the particle settings it should be a breeze.
-Since 
+Now, what this code does isn't too complicated and assuming that you've taken a quick glance at the particle settings it should be a breeze.<br>
+To start, let's go over what's happening in the init Attributes. To start, we've got two attributes that we are applying at init.
+This includes randColor with just the default settings. If we go into the the wiki, we'll know that the default settings for randColor are: (255, 255, 255). randColor defaults some other settings such as setting the randType (how the color is handled) as "color" mode.
+randColor at init will assign a color from the range of (0, 0, 0) to (255, 255, 255).
+We also have randYVelo with a very high 200 pixels range. randYVelo will have a range of -200 to 200 for it's velocity. <br><br>
+
+Next, we have the update Attributes.
+
+Continuing the trend of color, we have randAdjustColor. The first setting, pow is the maximum value that we can possibly adjust the color by. Next, the min and max colors. These are where the purple/pink colors for this emitter come from.
+
+Then we have deleteOnVelo which does as described, it deletes the particles if their velo gets to a the first setting, 0. The second setting is how close the velocity has to be to 0 (the first setting) before it is deleted. Without getting too technical, this is used to avoid cases where the particle isn't deleted.
+
+Next, we have sizeOverVelo which will change the particle's size depending on what the velocity of the particle is. The first value, 10, is the velocity in which the particle is at 100% of it's size. This means that from the min size and max size list ([0, 50]) we would be at size = 50. 
+
+Finally, drag using default settings. Again, from the wiki, we know that the settings are [.15. .2]. The first value is the amount of drag which we want to apply to the particles each frame. Then, the .2 is the minimum value before the particle's velocity will be set to 0. This is in place for the same reason as deleteOnVelo has a second setting.
 
 _**Update Code:**_<br>
 `spidercerseCircles.update(screen, delta, pos = pygame.mouse.get_pos())`
+
+Here we have the update code. It's far simpler, and that's as it should be.
+We pass the screen which we want to draw on, and then delta if we have deltatime in our game/application, and finally the pos at which we would like to spawn the particles. It doesn't get simpler than that!
+If delta wasn't set then the system would just assume that delta = 1.
 
 
 # Medium
