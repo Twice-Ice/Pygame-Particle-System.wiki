@@ -90,12 +90,25 @@ And finally the most complicated part, cull. Instead of a boolean, it is now a l
 *The culling is specifically set to avoid cases where the particles don't die off and then the system hit's it's maximum particles number before the desired effect is achieved.*
 
 ### Init Attributes
+Since there is only one init attribute, this becomes a lot easier to understand!
+
+The only attribute that is applied at init is randVelo. This is applying xVelo and yVelo based on the following attribute settings. For xVelo, 75 is inputed, so a range of -75 to 75 will be applied to the x velocity of the particle. And very similarly with the yVelo. A range of -10 to 10 will be applied there.
 
 ### Update Attributes
+Gravity! Each frame, .05 downwards velocity is applied to the particles. It is much less than the default .25 gravity though as to make the snow particles seem more floaty.
 
+Next, there is randAdjustSize with a power of 2. This means that the size will be adjusted from a range of -2 to 2 and never go below or above the min or max size of the particles which is defined next with the [1, 4.5] ([min, max]).
+
+Finally, randXVelo applies x velocity randomly from the range of -5 to 5.
 
 ### Update Code
-``
+`snow.update(screen, delta, pos = Vector2(SCREEN_SIZE[0]//2, -100))`
+
+Now, with the update function it's very similar to the spiderverseCircles effect.
+
+Inputing the screen that you want to draw on, and then delta to account for any lag.
+
+The only thing that has changed is that now instead of pos being set to the mouse, pos is in the middle, 100 pixels above the screen. This allows for the particles to spread out from where the emitter is instead of all clumping up in one space.
 
 ## flashlight
 _a gif of the particles should go here but that has to wait so this is the temp because sadj ;(_
