@@ -51,7 +51,7 @@ As a list, the particle's angle will be set to random angles (floats) from that 
 ### `drag`
 -- Applies drag to the particle's velocity.<br><br>
 *Settings:* `pow` or `[pow, minVelo]`<br>
-*Defaults:* `[15, .2]`<br><br>
+*Defaults:* `[.15, .2]`<br><br>
 Pow is the amount of velocity to remove each frame this is called.<br>
 MinVelo is the minimum speed before the particle's velocity will be automatically set to 0.<br>
 If minVelo isn't defined, it will be set to pow*1.25.<br><br>
