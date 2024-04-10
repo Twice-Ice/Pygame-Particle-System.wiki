@@ -9,7 +9,7 @@ Although not every particle setting was used within these 5 examples, most were 
 _a gif of the particles should go here but that has to wait so this is the temp because sadj ;(_
 ![](https://github.com/Twice-Ice/Pygame-Particle-System/blob/main/gifs/pikachuSadj.gif)
 
-_**Init Code:**_<br>
+### Init Code:
 ```
 spiderverseCircles = ParticleEmitter(
 	updateAttributes = [
@@ -44,7 +44,7 @@ Next, we have sizeOverVelo which will change the particle's size depending on wh
 
 Finally, drag using default settings. Again, from the wiki, we know that the settings are [.15. .2]. The first value is the amount of drag which we want to apply to the particles each frame. Then, the .2 is the minimum value before the particle's velocity will be set to 0. This is in place for the same reason as deleteOnVelo has a second setting.
 
-_**Update Code:**_<br>
+### Update Code:
 `spidercerseCircles.update(screen, delta, pos = pygame.mouse.get_pos())`
 
 Here we have the update code. It's far simpler, and that's as it should be.
