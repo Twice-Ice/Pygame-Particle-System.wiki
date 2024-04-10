@@ -6,7 +6,7 @@ Although not every particle setting was used within these 5 examples, most were 
 # Easy
 
 ## spiderverseCircles
-![](https://github.com/Twice_Ice/PygameParticleSystem/gifs/pikachuSadj.gif)
+![](https://github.com/Twice-Ice/Pygame-Particle-System/blob/main/gifs/pikachuSadj.gif)
 
 _**Init Code:**_<br>
 ```
