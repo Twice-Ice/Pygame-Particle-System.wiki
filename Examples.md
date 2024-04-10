@@ -6,6 +6,7 @@ Although not every particle setting was used within these 5 examples, most were 
 # Easy
 
 ## spiderverseCircles
+![](gifs/pikachuSadj.gif)
 
 _**Init Code:**_<br>
 ```
@@ -22,6 +23,8 @@ spiderverseCircles = ParticleEmitter(
 	]
 )
 ```
+
+Now, what this code does isn't too complicated
 
 _**Update Code:**_<br>
 `spidercerseCircles.update(screen, delta, pos = pygame.mouse.get_pos())`
