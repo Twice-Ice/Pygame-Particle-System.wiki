@@ -60,12 +60,39 @@ _a gif of the particles should go here but that has to wait so this is the temp 
 
 ### Init Code
 ```
-
+snow = ParticleEmitter(
+	updateAttributes = [
+		["gravity", .05],
+		["randAdjustSize", [2, [1, 4.5]]],
+		["randXVelo", 5]
+	],
+	initAttributes = [
+		["randVelo", [75, 10]]
+	],
+	particleLifetime = 500,
+	maxParticles = 1000,
+	ppf = 5,
+	cull = [False, True, True, True],
+)
 ```
+
+### Emitter Settings
+Here we get a bit more complicated, so we have a few settings that are applied to the particle emitter to help achieve the desired effect; _SNOW_!
+
+The first attribute used is particleLifetime to make sure that particles last long enough to be deleted off screen.
+
+Then, maxParticles to make sure we don't ever hit the limit for how many particles there can be on screen.
+
+ppf, particles per frame, being much higher than typical allows for a specific amount of snowfall to be set and controlled.
+
+And finally the most complicated part, cull. Instead of a boolean, it is now a list of booleans. The syntax for the list goes [top, bottom, left, right] to ensure culling on specific sides of the screen. This will become important later when looking at the update attributes. Since only top is set to False, particles can exist above the screen and on screen, but nowhere else and will be removed.
+
+*The culling is specifically set to avoid cases where the particles don't die off and then the system hit's it's maximum particles number before the desired effect is achieved.*
 
 ### Init Attributes
 
 ### Update Attributes
+
 
 ### Update Code
 ``
