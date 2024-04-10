@@ -98,3 +98,11 @@ veloType is the way that the combined velo of x and y is handled in certain func
 VeloType can be "avg" or "dom".<br>
 Avg is where you average out the values of x and y.<br>
 Whereas dom is the dominant value of x and y.<br>
+
+## `spawnOnMove` <br>
+spawnOnMove is when you want particles to only spawn if particle emitter is moving. 
+*Syntax:*
+`spawnOnMove = bool`<br>
+*Default:*
+`spawnOnMove = False` <br>
+As spawnOnMove's default is False, particles will spawn regardless of mouse velocity. 
