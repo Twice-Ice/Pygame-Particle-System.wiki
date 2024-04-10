@@ -6,6 +6,7 @@ Although not every particle setting was used within these 5 examples, most were 
 # Easy
 
 ## spiderverseCircles
+_a gif of the particles should go here but that has to wait so this is the temp because sadj ;(_
 ![](https://github.com/Twice-Ice/Pygame-Particle-System/blob/main/gifs/pikachuSadj.gif)
 
 _**Init Code:**_<br>
@@ -24,7 +25,8 @@ spiderverseCircles = ParticleEmitter(
 )
 ```
 
-Now, what this code does isn't too complicated
+Now, what this code does isn't too complicated and assuming that you've taken a quick glance at the particle settings it should be a breeze.
+Since 
 
 _**Update Code:**_<br>
 `spidercerseCircles.update(screen, delta, pos = pygame.mouse.get_pos())`
