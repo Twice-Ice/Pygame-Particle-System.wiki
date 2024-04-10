@@ -55,6 +55,20 @@ If delta wasn't set then the system would just assume that delta = 1.
 # Medium
 
 ## snow
+_a gif of the particles should go here but that has to wait so this is the temp because sadj ;(_
+![](https://github.com/Twice-Ice/Pygame-Particle-System/blob/main/gifs/pikachuSadj.gif)
+
+_**Init Code:**_<br>
+```
+
+```
+
+### Init Attributes
+
+### Update Attributes
+
+_**Update Code:**_<br>
+``
 
 ## flashlight
 
