@@ -27,14 +27,14 @@ spiderverseCircles = ParticleEmitter(
 
 Now, what this code does isn't too complicated and assuming that you've taken a quick glance at the particle settings it should be a breeze.
 
-Let's go over what's happening in the init Attributes. To start, we've got two attributes that we are applying at init.
+###Init Attributes
 
 This includes randColor with just the default settings. If we go into the the wiki, we'll know that the default settings for randColor are: (255, 255, 255). randColor defaults some other settings such as setting the randType (how the color is handled) as "color" mode.
 This all means that at init, the particle will have a random color from within the range of (0, 0, 0) to (255, 255, 255).
 
 We also have randYVelo with a very high 200 pixels range. Which will assign the particles a range of -200 to 200 for it's y velocity. <br><br>
 
-Next, we have the update Attributes.
+###Update Attributes
 
 Continuing the trend of color, we have randAdjustColor. The first setting, pow is the maximum value that we can possibly adjust the color by. Next, the min and max colors. These are where the purple/pink colors for this emitter come from.
 
