@@ -7,7 +7,7 @@ Although not every particle setting was used within these 5 examples, most were 
 
 ## spiderverseCircles
 
-<i><b>Code:</b></i>
+_**Code:**_
 
 
 # Medium
