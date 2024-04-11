@@ -154,7 +154,10 @@ To start, sizeOverDistance. This attribute controls the exact size of the partic
 Next, color over life. This is very similar to how the sizes were chosen for sizeOverDistance. The particle's color is linearly interpolated between all of the possible colors. At the start of the particle's life, it will have the color (255, 255, 150). At about halfway through it's life it will be somehwere between (255, 255, 200) and (200, 200, 150). At 90% of the way through it's life, it will have hit the final color; (200, 200, 150).
 
 ### Update Code
-``
+`flashlight.update(screen, delta, pos = pygame.mouse.get_pos())`
+
+The update code is real basic, only setting the position of the emitter to the mouse.
+Something interesting about this though is that since the size of the particles is based on the distance from the emitter (in this case, the mouse), the particle's are only visible if they are close to the mouse. Henceforth, the flashlight-like effect.
 
 # Hard
 
@@ -164,15 +167,81 @@ _a gif of the particles should go here but that has to wait so this is the temp 
 
 ### Init Code
 ```
-
+transLight = ParticleEmitter(
+	updateAttributes = [
+		["colorOverDistance", [250, [
+			(91, 206, 250),
+			(91, 206, 250),
+			(0, 0, 0),
+			(245, 169, 184),
+			(245, 169, 184),
+			(0, 0, 0),
+			(255, 255, 255),
+			(255, 255, 255),
+			(0, 0, 0),
+			(245, 169, 184),
+			(245, 169, 184),
+			(0, 0, 0),
+			(91, 206, 250),
+			(91, 206, 250),
+			(12, 12, 12)
+		]]],
+		["sizeOverLife", [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0]],
+		["deleteOnSize", [0, 1]],
+	],
+	initAttributes = [
+		["randAngle"],
+		["moveOnAngle", 20]
+	],
+	particleLifetime = 250,
+	maxParticles = 1000,
+	ppf = 10,
+)
 ```
 
+### Emitter Settings
+Like the flashlight example, the particle system has very basic emitter settings.
+The particleLifetime, maxParticles, and ppf all allow for the particles to stick around for a bit without being a hindrance on performance. (for the most part lol)
+
 ### Init Attributes
+Again, exactly like the flashlight example;
+randAngle is used to set a random angle for each particle,
+and moveOnAngle moves each particle at (in this case) 20 speed on that angle.
+
+*Note: it is very important that randAngle is called before moveOnAngle as if the particles are given velocity before their angle is set, they will all have the default angle of 0.*
 
 ### Update Attributes
+Now the update attributes are why this is a hard example.
+
+To start, colorOverDistance. There's a couple patterns to notice. The colors make up the trans flag, and the maximum distance is at 250. Instead of thinking of 250 as the maximum distance at which the final color is reached, instead it should be interpreted as the length of the flag in all directions from the emitter's position.
+
+While the colors themselves don't entirely matter, it's important to note that there is (0, 0, 0) (black) in between each color. This is to prevent a messy blending of the colors which makes them much harder to distinguish form eachother.
+
+Another trick used is doubling up on the colors from within the list. We don't want black to be the dominant color, so making each "bar" of the flag be defined as 2 parts color, 1 part dividing color, then we will have those divisions of color without reducing the impact of the chosen colors.
+
+Finally, the last color in the list (12, 12, 12) is slightly brighter than just pure black so that it can be seen on it's background. This makes for moving around the mouse to be a little more intuitive than just guesswork at where all of the living particles are.
+
+
+Next, sizeOverLife. This uses very similar tricks to those used in colorOverDistance.
+
+Since there is a linear division between the sizes regardless of how important they are, an effect is achieved where only at the very end of the particle's life will it size down to 0 and disappear. 
+
+This is done by stacking up the size 2 many many times. You could think of it as 93% of the particle's life will be with the size of 2 and then at the very end after 93% the particle will rapidly shrink into oblivion.
+
+
+Now the final update attribute, deleteOnSize.
+
+It does as it describes and will delete a particle once it reaches a size. The first number, 0, is the size at which the particle should be deleted. However, due to some semi-complicated math, an exact value of 0 shouldn't be the only size value at which the particle can be deleted.
+
+This is why there is the 2nd value. The minimum distance. This variable controls how far away a size has to be before the particle is deleted. in this case, it's 1. So the effective range of possible sizes before the particle is deleted range is [-1, 1].
+
+*I do recognize that this final attribute is essentially useless in this case, but I wanted to show real world syntax for how most of these attributes were implemented.*
 
 ### Update Code
-``
+`transLight.update(screen, delta, pos = pygame.mouse.get_pos(), velo = -Vector2(pygame.mouse.get_rel())/7.5)`
+
+This update code is a pretty simple setup as most of the bulk work is done from within the emitter's init call.
+This code just has the emitter set to the mouse's position, and takes it's velocity. The velocity is then reduced so that particles don't fly everywhere, but this can be adjusted by changing the 7.5 to something else.
 
 ## fireFade
 _a gif of the particles should go here but that has to wait so this is the temp because sadj ;(_
@@ -180,12 +249,56 @@ _a gif of the particles should go here but that has to wait so this is the temp 
 
 ### Init Code
 ```
-
+fireFade = ParticleEmitter(
+	pos = Vector2(SCREEN_SIZE)//2,
+	updateAttributes = [
+		["dragOverLife", [.15, .2, .2, .2, .5, 1, 5]],
+		["sizeOverVelo", [6.5, [5, 6, 7, 8, 9, 9]]],
+		["gravity", .02],
+		["randVelo", 2.5],
+		["deleteOnColor", [(0, 0, 0), 15]],
+		["colorOverVelo", [6.5, [(0, 0, 0), (50, 10, 100), (255, 75, 20), (255, 100, 50), (255, 125, 50), (255, 200, 75)]]],
+	],
+	initAttributes = [
+		["randAngle"],
+		["moveOnAngle", 20],
+		["randVelo", 15]
+	],
+	maxVelo = 15,
+	maxVeloAdjust = 5,
+	maxParticles = 1000,
+	particleLifetime = 1000,
+	ppf = 7.5,
+	spawnOnMove = True,
+)
 ```
 
+### Emitter Settings
+This is by far the most difficult emitter with many many settings.
+
+To start, we set the maxVelo as to avoid particles going so fast that they fly off of the screen being impossible to view before they die moments later.
+
+However, since maxVelo sets all of the particles to a consistent speed once they surpass that speed, a maxVeloAdjust is applied. This changes the range of maximum speeds that the particles can hit from just being 15 speed, all the way to [10, 20] (15-5, 15+5). This prevents clumping and provides a nicer overall look to the particles.
+
+Next, the most common settings: maxParticles, particleLifetime, and ppf. These can all be adjusted to create a better desired effect with particle density.
+
+Finally, spawnOnMove. This setting allows for the particles to only ever spawn if the emitter is moving and has velocity. Since this setting is based on velocity instead of pos changing, if velo isn't set, then this setting becomes useless.
+
 ### Init Attributes
+The init attributes are probably the most basic part of this emitter.
+
+Just like with the flashlight, and transLight emitters, a random angle is chosen with randAngle, and then the particles are given 20 speed/velocity in those directions with moveOnAngle.
+
+After that to provide a little more random shifting around, randVelo is applied. This gives random x velocity with the range [-15, 15] and some random y velocity with the same range of [-15, 15].
 
 ### Update Attributes
+Now, this is the most complicated part of the entire system. 
+
+To start, dragOverLife. In this case, dragOverLife is used to make sure that the particles stop fully upon their life ending.
+There is a couple tricks used similar to earlier examples where .2 is used multiple times in a row to allow for .2 to be used as the drag in more of the particle's life.
+
+sizeOverVelo makes sure that the size is based on the velocity of the particle. 
+
 
 ### Update Code
 ``
