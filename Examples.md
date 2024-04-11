@@ -297,8 +297,18 @@ Now, this is the most complicated part of the entire system.
 To start, dragOverLife. In this case, dragOverLife is used to make sure that the particles stop fully upon their life ending.
 There is a couple tricks used similar to earlier examples where .2 is used multiple times in a row to allow for .2 to be used as the drag in more of the particle's life.
 
-sizeOverVelo makes sure that the size is based on the velocity of the particle. 
+sizeOverVelo makes sure that the size is based on the velocity of the particle. The maxVelo at which the particles would have their final size is at 6.5 velo. By default, the velocity is determined as the average of x and y velos. The size is linearly scaled between all of the options depending on what the velocity is determined to be as a percentage over 6.5/the maxVelo.
 
+Next, gravity. A lot of the options used in complicated systems such as this one are just to provide a little change to the overall system. Most of the time, gravity wouldn't play a big impact in the system. However without gravity, the fire just wouldn't look right.
+
+randVelo here is used to prove a little bit of that flicker that you may see in fire. Fire in real life sort of shifts around and looks a little crazy. In order to simulate this, each frame a little bit of random velocity is applied to the x and y velocities of the particles.
+
+Now, deleteOnColor. While that would be the next attribute to go over, I am going to wait until after going over the next attribute; colorOverVelo.
+colorOverVelo will set the colors differently based on how fast the particles are going. With a maxVelo of 6.5, the particles will shirt between all of the colors depending on how fast they were going. A lot of these changes in color are slight but they provide a lot of insight for how the particles should look. Since there is the same amount of colors as there were sizes in sizeOverVelo, as well as using the same maxVelo of 6.5, these two systems are lined up for the particles. These attributes make the particles look like they are bigger and brighter when moving fast while also being smaller and duller when moving slowly.
+
+Now finally, deleteOnColor. Because the colors used in colorOverVelo are so... well, colorful, this isn't called too often. When it is called, it's called when the particles have near 0 velocity and are very close to (0, 0, 0) as their color. This all makes sense, however, the minDistance value of 15 may seem a bit high. When considering that in colors, you're taking the average distance of 3 different channels of color which each have a maximum color value of 255. This makes 15 seem relatively small by comparison now because you're only accounting for 5% (15/255) of the total color range.
 
 ### Update Code
-``
+`fireFade.update(screen, delta, pos = pygame.mouse.get_pos(), velo = -Vector2(pygame.mouse.get_rel())/7.5)`
+
+Now again, this is very similar to a few of the other examples. It's a great way to take the mouse's velocity and position without overwhelming the system with too much speed. The reason why the mouse velocity is negative is so that the particles go in the same direction as the mouse is headed instead of away. It's also reduced to velo/7.5 as to avoid too much speed being given to the particles.
