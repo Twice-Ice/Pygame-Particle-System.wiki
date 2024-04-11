@@ -29,6 +29,7 @@ particleLifetime is the amount of frames a particle will have until it is remove
 `particleLifetime = int`<br>
 *Default:*
 `particleLifetime = 100`<br><br>
+*This setting could be set to -1 in order to achieve particles that never die.*
 
 ## `color`<br>
 color is the color of all particles.<br>
