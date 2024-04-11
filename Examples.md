@@ -116,12 +116,42 @@ _a gif of the particles should go here but that has to wait so this is the temp 
 
 ### Init Code
 ```
-
+flashlight = ParticleEmitter(
+	updateAttributes = [
+		["sizeOverDistance", [250, [10, 9, 0]]],
+		["colorOverLife", [(255, 255, 150), (255, 255, 200), (200, 200, 150)]],
+	],
+	initAttributes = [
+		["randAngle"],
+		["moveOnAngle", 50],
+	],
+	maxParticles = 1000,
+	particleLifetime = 250,
+	ppf = 10,
+)
 ```
 
+### Emitter Settings
+Most of the time, any and all emitter settings will be adjustments to allow for the particles to act in the intended way. Most adjustments will be to the three settings used in this example.
+
+maxParticles, particleLifetime, and ppf being set as they are will most likely cause the emitter to stop emitting eventually as too many particles stay alive. This is intentional though as will be seen later in this example.
+
 ### Init Attributes
+The Init attributes this time around are really quite simple. 
+
+With randAngle, an angle is generated for each of the particles. 
+
+Then, right after setting the angle, 50 velocity/speed is given in regards to the angle that was generated for each particle.
+
+This allows for all of the particles to move out at a consistent speed.
 
 ### Update Attributes
+
+Then, the update attributes get a little bit more complicated here.
+
+To start, sizeOverDistance. This attribute controls the exact size of the particles over the distance. The maximum distance is set in the first setting and then all sizes are chosen in the following list. In this case, at a maximum distance of 250 (100%), 0 is the final size that the particles should have. However, at 0%, the particles will have a size of 10. Particle's scale is linearly based on the distance from the emitter.
+
+Next, color over life. This is very similar to how the sizes were chosen for sizeOverDistance. The particle's color is linearly interpolated between all of the possible colors. At the start of the particle's life, it will have the color (255, 255, 150). At about halfway through it's life it will be somehwere between (255, 255, 200) and (200, 200, 150). At 90% of the way through it's life, it will have hit the final color; (200, 200, 150).
 
 ### Update Code
 ``
