@@ -100,10 +100,20 @@ VeloType can be "avg" or "dom".<br>
 Avg is where you average out the values of x and y.<br>
 Whereas dom is the dominant value of x and y.<br>
 
-## `spawnOnMove` <br>
-spawnOnMove is when you want particles to only spawn if particle emitter is moving. 
+## `spawnType` <br>
+spawnType handles how particles are instantiated.
 *Syntax:*
-`spawnOnMove = bool`<br>
+`spawnType = String`<br>
 *Default:*
-`spawnOnMove = False` <br>
-As spawnOnMove's default is False, particles will spawn regardless of mouse velocity. 
+`spawnType = "Default"` <br>
+spawnType can be "Default" or "onMove".
+If set to "onMove", spawnType will spawn particles depending on the velocity of it's emitter relative to ppfMaxVelo.
+The way that particles are spawned is also impacted by veloType.
+Default will spawn particles regardless of the emitter's velocity.
+
+## `ppfMaxVelo` <br>
+ppfMaxVelo is the maximum velocity at which the maximum ppf is reached. This should only be called if spawnType is set to "onMove".
+*Syntax:*
+`ppfMaxVelo = int`<br>
+*Default:*
+`ppfMaxVelo = None`<br>
