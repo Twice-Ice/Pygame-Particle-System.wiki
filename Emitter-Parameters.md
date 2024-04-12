@@ -112,7 +112,7 @@ The way that particles are spawned is also impacted by veloType.
 Default will spawn particles regardless of the emitter's velocity.
 
 ## `ppfMaxVelo` <br>
-ppfMaxVelo is the maximum velocity at which the maximum ppf is reached. This should only be called if spawnType is set to "onMove".
+ppfMaxVelo is the maximum velocity at which the maximum ppf is reached. This should only be called if spawnType is set to "onMove".<br>
 *Syntax:*
 `ppfMaxVelo = int`<br>
 *Default:*
