@@ -107,9 +107,9 @@ spawnType handles how particles are instantiated.
 *Default:*
 `spawnType = "Default"` <br>
 spawnType can be "Default" or "onMove".
-If set to "onMove", spawnType will spawn particles depending on the velocity of it's emitter relative to ppfMaxVelo.
-The way that particles are spawned is also impacted by veloType.
-Default will spawn particles regardless of the emitter's velocity.
+If set to "onMove", spawnType will spawn particles depending on the velocity of it's emitter relative to ppfMaxVelo.<br>
+The way that particles are spawned is also impacted by veloType.<br>
+Default will spawn particles regardless of the emitter's velocity.<br>
 *Note: make sure to set ppfMaxVelo > 0 otherwise an error will occur.*
 
 ## `ppfMaxVelo` <br>
