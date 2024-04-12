@@ -101,7 +101,7 @@ Avg is where you average out the values of x and y.<br>
 Whereas dom is the dominant value of x and y.<br>
 
 ## `spawnType` <br>
-spawnType handles how particles are instantiated.
+spawnType handles how particles are instantiated.<br>
 *Syntax:*
 `spawnType = String`<br>
 *Default:*
