@@ -1,4 +1,4 @@
-# Examples
+# Intro
 The following examples will start easy and then get harder.<br>
 All examples use a variety of particle settings in order to create the desired effect.<br>
 Although not every particle setting was used within these 5 examples, most were used to the point that you should hopefully be able to figure out how to use the particle settings.<br>
@@ -269,7 +269,8 @@ fireFade = ParticleEmitter(
 	maxParticles = 1000,
 	particleLifetime = 1000,
 	ppf = 7.5,
-	spawnOnMove = True,
+	spawnType = "onMove",
+	ppfMaxVelo = 2.5,
 )
 ```
 
@@ -282,7 +283,9 @@ However, since maxVelo sets all of the particles to a consistent speed once they
 
 Next, the most common settings: maxParticles, particleLifetime, and ppf. These can all be adjusted to create a better desired effect with particle density.
 
-Finally, spawnOnMove. This setting allows for the particles to only ever spawn if the emitter is moving and has velocity. Since this setting is based on velocity instead of pos changing, if velo isn't set, then this setting becomes useless.
+Finally, spawnType and ppfMaxVelo. These settings allow for further configuration of how many particles spawn based on the velocity of the emitter.
+In this case, spawnType is set to "onMove" instead of "Default" in order to make sure the particles aren't all spawning at the maximum ppf every frame. And further more, because ppfMaxVelo is set to 2.5, particles won't spawn in when the mouse isn't moving. 
+*Note: if velo isn't set, then spawnOnMove and ppfMaxVelo become useless.*
 
 ### Init Attributes
 The init attributes are probably the most basic part of this emitter.
