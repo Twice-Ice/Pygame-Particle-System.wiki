@@ -45,7 +45,7 @@ Next, we have sizeOverVelo which will change the particle's size depending on wh
 Finally, drag using default settings. Again, from the wiki, we know that the settings are [.15. .2]. The first value is the amount of drag which we want to apply to the particles each frame. Then, the .2 is the minimum value before the particle's velocity will be set to 0. This is in place for the same reason as deleteOnVelo has a second setting.
 
 ### Update Code
-`spidercerseCircles.update(screen, delta, pos = pygame.mouse.get_pos())`
+`spiderverseCircles.update(screen, delta, pos = pygame.mouse.get_pos())`
 
 Here we have the update code. It's far simpler, and that's as it should be.
 We pass the screen which we want to draw on, and then delta if we have deltatime in our game/application, and finally the pos at which we would like to spawn the particles. It doesn't get simpler than that!
