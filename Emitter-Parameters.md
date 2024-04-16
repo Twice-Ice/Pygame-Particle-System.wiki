@@ -55,7 +55,7 @@ updateAttributes is the particle attributes that are applied to each particle, e
 `updateAttributes = [["attribute_1", settings], ["attribute_2", settings], etc.]`<br>
 *Default:*<br>
 `updateAttributes = [["randXVelo"], ["gravity"], ["colorOverLife"]]`<br>
--- (Please see *LINK* Attributes for all possible attributes that can be applied here.)<br><br>
+-- (Please see [Attributes](https://github.com/Twice-Ice/Pygame-Particle-System/wiki/Particle-Attributes) for all possible attributes that can be applied here.)<br><br>
 
 ## `initAttributes`<br>
 initAttributes is the particle attributes that are applied when the particles from your particle emitter are first initialized.<br>
