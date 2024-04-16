@@ -42,9 +42,15 @@ pygame.quit()
 
 ## Particle emitter basic setup
 To create a particle emitter you need to:
-   1. Initialize the emitter.
-   2. Initialize a screen to draw the particles to.
-   3. Update the emitter.
+<t><div>
+1. Import ParticleEmitter.<br>
+<t>`from particles import ParticleEmitter`
+2. Initialize the emitter above the game loop.<br>
+<t>`myParticleEmitter = ParticleEmitter()`
+3. Update the emitter in the game loop.<br>
+<t>`myParticleEmitter.update(screen, delta)`
+<t><t><sub>(delta is an optional setting that won't be required)</sub>
+</div>
 
 The emitter has default settings set up for all settings, so a basic falling particle system will display in the top left corner if you did this properly.<br><br>
 
