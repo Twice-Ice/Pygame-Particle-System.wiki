@@ -45,9 +45,9 @@ To create a particle emitter you need to:
 <t><div>
 1. Import ParticleEmitter.<br>
 <t>`from particles import ParticleEmitter`
-2. Initialize the emitter above the game loop.<br>
+2. Initialize the emitter **above the game loop**.<br>
 <t>`myParticleEmitter = ParticleEmitter()`
-3. Update the emitter in the game loop.<br>
+3. Update the emitter **in the game loop**.<br>
 <t>`myParticleEmitter.update(screen, delta)`
 <t><t><sub>(delta is an optional setting that won't be required)</sub>
 </div>
